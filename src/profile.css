@@ -1,0 +1,161 @@
+.profile-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: white;
+}
+
+/* Profile Header */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background-color: #1e1e1e;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  background-color: #8b5cf6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.profile-info h1 {
+  margin: 0 0 10px;
+}
+
+.profile-info p {
+  color: #b3b3b3;
+}
+
+.profile-id {
+  font-size: 14px;
+}
+
+/* General Sections */
+
+.profile-section {
+  background-color: #1e1e1e;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.profile-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Games */
+
+.games-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.game-card {
+  background-color: #2b2b2b;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+/* Friends */
+
+.friends-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.friend-card {
+  background-color: #2b2b2b;
+  padding: 15px 20px;
+  border-radius: 8px;
+  min-width: 150px;
+}
+
+/* Friend Requests */
+
+.friend-request {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background-color: #2b2b2b;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.request-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+
+.profile-button,
+.accept-button,
+.deny-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.profile-button {
+  background-color: #8b5cf6;
+}
+
+.profile-button:hover {
+  background-color: #7c3aed;
+}
+
+.accept-button {
+  background-color: #15803d;
+}
+
+.accept-button:hover {
+  background-color: #166534;
+}
+
+.deny-button {
+  background-color: #b91c1c;
+}
+
+.deny-button:hover {
+  background-color: #991b1b;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .friend-request {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .request-buttons {
+    justify-content: center;
+  }
+}
