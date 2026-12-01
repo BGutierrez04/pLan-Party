@@ -1,8 +1,10 @@
+/* pLan-Party User Profile */
+
 .profile-container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 20px;
-  color: white;
+  color: var(--text-primary);
 }
 
 /* Profile Header */
@@ -11,7 +13,7 @@
   display: flex;
   align-items: center;
   gap: 25px;
-  background-color: #1e1e1e;
+  background-color: var(--card-background);
   padding: 30px;
   border-radius: 12px;
   margin-bottom: 30px;
@@ -20,7 +22,7 @@
 .profile-avatar {
   width: 110px;
   height: 110px;
-  background-color: #8b5cf6;
+  background-color: var(--rust-red);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -32,20 +34,21 @@
 
 .profile-info h1 {
   margin: 0 0 10px;
+  color: var(--burnt-orange);
 }
 
 .profile-info p {
-  color: #b3b3b3;
+  color: var(--text-secondary);
 }
 
 .profile-id {
   font-size: 14px;
 }
 
-/* General Sections */
+/* Profile Sections */
 
 .profile-section {
-  background-color: #1e1e1e;
+  background-color: var(--card-background);
   padding: 25px;
   border-radius: 12px;
   margin-bottom: 25px;
@@ -56,7 +59,7 @@
   margin-bottom: 20px;
 }
 
-/* Games */
+/* Owned Games */
 
 .games-list {
   display: flex;
@@ -66,13 +69,13 @@
 }
 
 .game-card {
-  background-color: #2b2b2b;
+  background-color: var(--input-background);
   padding: 15px 20px;
   border-radius: 8px;
   border: 1px solid #444;
 }
 
-/* Friends */
+/* Friends List */
 
 .friends-list {
   display: flex;
@@ -81,9 +84,10 @@
 }
 
 .friend-card {
-  background-color: #2b2b2b;
+  background-color: var(--input-background);
   padding: 15px 20px;
   border-radius: 8px;
+  border: 1px solid #444;
   min-width: 150px;
 }
 
@@ -94,9 +98,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  background-color: #2b2b2b;
+  background-color: var(--input-background);
   padding: 15px;
   border-radius: 8px;
+  border: 1px solid #444;
   margin-bottom: 10px;
 }
 
@@ -118,13 +123,17 @@
   font-size: 14px;
 }
 
+/* Main Profile Buttons */
+
 .profile-button {
-  background-color: #8b5cf6;
+  background-color: var(--rust-red);
 }
 
 .profile-button:hover {
-  background-color: #7c3aed;
+  background-color: var(--burnt-orange);
 }
+
+/* Accept Friend Request */
 
 .accept-button {
   background-color: #15803d;
@@ -134,12 +143,14 @@
   background-color: #166534;
 }
 
+/* Deny Friend Request */
+
 .deny-button {
-  background-color: #b91c1c;
+  background-color: var(--deep-red);
 }
 
 .deny-button:hover {
-  background-color: #991b1b;
+  background-color: var(--rust-red);
 }
 
 /* Mobile Layout */
