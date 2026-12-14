@@ -26,7 +26,7 @@ export function getWeekDays(baseDate = new Date()) {
 export function formatTime(time24) {
   const [hours, minutes] = time24.split(":").map(Number);
   const suffix = hours >= 12 ? "pm" : "am";
-  const hour12 = hours >= 12 === 0 ? 12 : hours % 12;
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
   if (minutes === 0) return `${hour12}${suffix}`;
   return `${hour12}:${String(minutes).padStart(2, "0")}${suffix}`;
 }
