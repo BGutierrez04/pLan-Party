@@ -200,14 +200,14 @@
   margin: 2px 0;
 }
 
-/* --- Friends List --- */
+/* ---------- Friends list ---------- */
 
 .home-friends-title {
   text-align: center;
   margin: 0 0 20px;
 }
 
-.homefriends-list {
+.home-friends-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -228,7 +228,7 @@
 
 .home-friend-name {
   font-size: 18px;
-  min-width: 0px;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -237,4 +237,33 @@
 .home-empty {
   color: var(--text-secondary);
   text-align: center;
+}
+
+/* ---------- Mobile layout (keep this at the very bottom) ---------- */
+
+@media (max-width: 1000px) {
+  .home-page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "calendar"
+      "friends";
+  }
+
+  .home-sidebar {
+    flex-direction: row;
+    justify-content: center;
+    align-self: stretch;
+  }
+
+  .home-week {
+    grid-template-columns: 1fr;
+  }
+
+  .home-day + .home-day {
+    border-left: none;
+    border-top: 3px solid var(--text-secondary);
+    padding-top: 12px;
+  }
 }
