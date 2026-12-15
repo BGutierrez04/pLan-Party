@@ -6,6 +6,12 @@ export function toDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
+export function toTimeKey(date) {
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
+}
+
 // Returns 7 Date objects, Monday through Sunday, for the week contatining baseDate
 export function getWeekDays(baseDate = new Date()) {
   const monday = new Date(baseDate);
