@@ -1,0 +1,29 @@
+import { toDateKey, toTimeKey } from "./dates";
+
+export function toFriend(apiFriend) {
+  return {
+    id: apiFriend.id ?? apiFriend.username,
+    username: apiFriend.username,
+    avatarUrl: apiFriend.profile_pic,
+  };
+}
+
+export function toCalendarEvent(reservation) {
+  const instance = reservation.instance;
+
+  const start = new Date(instance.start_time);
+  const end = new Date(start.getTime() + instance.duration_minutes * 60 * 1000);
+
+  return {
+    id: reservation.id,
+    title: instance.name,
+    date: toDateKey(start),
+    startTime: toTimeKey(start),
+    endTime: toTimeKey(end),
+    timezone: start
+      .toLocaleTimeString("en-US", { timeZoneName: "short" })
+      .split(" ")
+      .pop(),
+    playerCount: instance.spots_total,
+  };
+}
