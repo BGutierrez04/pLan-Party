@@ -1,6 +1,52 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { registerUser, logoutUser } from "../api/api";
 
 export default function Register() {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  async function handleRegister(event) {
+    event.preventDefault();
+    setError("");
+
+    if (!username.trim() || !email.trim() || !password || !confirmPassword) {
+      setError("Please complete all fields.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await registerUser(username.trim(), email.trim(), password);
+
+      logoutUser();
+
+      navigate("/login", {
+        replace: true,
+        state: {
+          message: "Account successfully created! Please log in.",
+          username: username.trim(),
+        },
+      });
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div className="auth-container">
       <div className="auth-card">
@@ -9,15 +55,40 @@ export default function Register() {
 
         <p>Your next gaming session starts here!</p>
 
-        <form>
+        {error && <p className="error-message">{error}</p>}
+
+        <form onSubmit={handleRegister}>
           <label htmlFor="username">Username</label>
-          <input type="text" id="username" placeholder="Choose a username" />
+          <input
+            type="text"
+            id="username"
+            placeholder="Choose a username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            autoComplete="username"
+            required
+          />
+
+          <label htmlFor="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            autoComplete="email"
+            required
+          />
 
           <label htmlFor="password">Password</label>
           <input
             type="password"
             id="password"
             placeholder="Create a password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="new-password"
+            required
           />
 
           <label htmlFor="confirmPassword">Confirm Password</label>
@@ -25,10 +96,14 @@ export default function Register() {
             type="password"
             id="confirmPassword"
             placeholder="Confirm your password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            autoComplete="new-password"
+            required
           />
 
-          <button type="button" className="auth-button">
-            Create Account
+          <button type="submit" className="auth-button" disabled={loading}>
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
