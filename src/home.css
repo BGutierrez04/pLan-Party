@@ -69,6 +69,25 @@
   background-color: var(--input-background);
 }
 
+.home-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px 4px 4px;
+  border-radius: 999px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.home-profile-link:hover {
+  background-color: var(--input-background);
+}
+
+.home-profile-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
 /* --- Avatar --- */
 .home-avatar {
   border-radius: 50%;
