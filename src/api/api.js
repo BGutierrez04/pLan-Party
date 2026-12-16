@@ -1,23 +1,48 @@
-const BASE_URL = "https://plan-party-backend-api.onrender.com";
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://plan-party-backend-api.onrender.com"
+).replace(/\/+$/, "");
 
-// Get stored authentication token
+// Authentication token
+
 export function getToken() {
   return localStorage.getItem("token");
 }
 
-// Get all users
-export async function getUsers() {
-  const response = await fetch(`${BASE_URL}/users`);
+// Logout
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch users");
-  }
-
-  return await response.json();
+export function logoutUser() {
+  localStorage.removeItem("token");
 }
 
-// Handle backend responses
-async function handleResponse(response) {
+// Handle API requests
+
+async function request(path, method = "GET", body, authenticated = true) {
+  const headers = {};
+
+  if (authenticated) {
+    const token = getToken();
+
+    if (!token) {
+      const error = new Error("Please log in first");
+
+      error.status = 401;
+
+      throw error;
+    }
+
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const response = await fetch(`${BASE_URL}${path}`, {
+    method,
+    headers,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+
   const text = await response.text();
 
   let data;
@@ -29,48 +54,56 @@ async function handleResponse(response) {
   }
 
   if (!response.ok) {
-    throw new Error(
+    const error = new Error(
       data?.message ||
         data?.error ||
         (typeof data === "string" && data) ||
         "Request failed",
     );
+
+    error.status = response.status;
+
+    throw error;
   }
 
   return data;
 }
 
-// Register new user
-export async function registerUser(username, email, password) {
-  const response = await fetch(`${BASE_URL}/users/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+export function apiGet(path) {
+  return request(path);
+}
+
+// ==========================
+// Authentication
+// ==========================
+
+// Register user
+
+export function registerUser(username, email, password) {
+  return request(
+    "/users/register",
+    "POST",
+    {
       username,
       email,
       password,
-    }),
-  });
-
-  return await handleResponse(response);
+    },
+    false,
+  );
 }
 
-// Login existing user
+// Login user
+
 export async function loginUser(username, password) {
-  const response = await fetch(`${BASE_URL}/users/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  const data = await request(
+    "/users/login",
+    "POST",
+    {
       username,
       password,
-    }),
-  });
-
-  const data = await handleResponse(response);
+    },
+    false,
+  );
 
   const token = typeof data === "string" ? data : data?.token;
 
@@ -83,28 +116,97 @@ export async function loginUser(username, password) {
   return token;
 }
 
-// Get authenticated user
-export async function getCurrentUser() {
-  const token = getToken();
+// ==========================
+// Users
+// ==========================
 
-  if (!token) {
-    throw new Error("No authentication token found");
-  }
+// Retrieve current user
 
-  const response = await fetch(`${BASE_URL}/users/me`, {
-    headers: {
-      authorization: `Bearer ${token}`,
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to retrieve user profile");
-  }
-
-  return await response.json();
+export function getCurrentUser() {
+  return apiGet("/users/profile");
 }
 
-// Logout user
-export function logoutUser() {
-  localStorage.removeItem("token");
+// Retrieve users for friend search
+
+export function getUsers() {
+  return apiGet("/users");
+}
+
+// ==========================
+// Games
+// ==========================
+
+// Retrieve all available games
+
+export function getGames() {
+  return request("/games", "GET", undefined, false);
+}
+
+// Retrieve user's owned games
+
+export function getOwnedGames() {
+  return apiGet("/games_owned");
+}
+
+// Add game to profile
+
+export function addOwnedGame(gameId) {
+  return request("/games_owned", "POST", {
+    game_id: gameId,
+  });
+}
+
+// Remove game from profile
+
+export function removeOwnedGame(gameId) {
+  return request("/games_owned", "DELETE", {
+    game_id: gameId,
+  });
+}
+
+// ==========================
+// Friends
+// ==========================
+
+// Retrieve friends
+
+export function getFriends() {
+  return apiGet("/friends");
+}
+
+// Retrieve incoming friend requests
+
+export function getIncomingRequests() {
+  return apiGet("/friends/requests_recieved");
+}
+
+// Retrieve sent friend requests
+
+export function getSentRequests() {
+  return apiGet("/friends/requests_sent");
+}
+
+// Send friend request
+
+export function sendFriendRequest(friendId) {
+  return request("/friends/requests_sent", "POST", {
+    friend_id: friendId,
+  });
+}
+
+// Accept or decline friend request
+
+export function respondToFriendRequest(friendId, accepted) {
+  return request("/friends/requests_recieved", "PUT", {
+    friend_id: friendId,
+    accepted,
+  });
+}
+
+// Cancel friend request
+
+export function cancelFriendRequest(friendId) {
+  return request("/friends/requests_sent", "DELETE", {
+    friend_id: friendId,
+  });
 }

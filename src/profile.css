@@ -1,13 +1,19 @@
-/* pLan-Party User Profile */
+/* ==========================
+   Profile Container
+========================== */
 
 .profile-container {
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
   padding: 40px 20px;
   color: var(--text-primary);
+  text-align: left;
 }
 
-/* Profile Header */
+/* ==========================
+   Profile Header
+========================== */
 
 .profile-header {
   display: flex;
@@ -20,16 +26,21 @@
 }
 
 .profile-avatar {
-  width: 110px;
-  height: 110px;
+  width: 100px;
+  height: 100px;
   background-color: var(--rust-red);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
   font-weight: bold;
   flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .profile-info h1 {
@@ -39,13 +50,12 @@
 
 .profile-info p {
   color: var(--text-secondary);
+  margin: 0;
 }
 
-.profile-id {
-  font-size: 14px;
-}
-
-/* Profile Sections */
+/* ==========================
+   Profile Sections
+========================== */
 
 .profile-section {
   background-color: var(--card-background);
@@ -55,112 +65,258 @@
 }
 
 .profile-section h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-/* Owned Games */
-
-.games-list {
+  margin: 0 0 20px;
+  color: var(--text-primary);
   display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.game-card {
-  background-color: var(--input-background);
-  padding: 15px 20px;
-  border-radius: 8px;
-  border: 1px solid #444;
-}
-
-/* Friends List */
-
-.friends-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.friend-card {
-  background-color: var(--input-background);
-  padding: 15px 20px;
-  border-radius: 8px;
-  border: 1px solid #444;
-  min-width: 150px;
-}
-
-/* Friend Requests */
-
-.friend-request {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  background-color: var(--input-background);
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid #444;
-  margin-bottom: 10px;
-}
-
-.request-buttons {
-  display: flex;
   gap: 10px;
 }
 
-/* Buttons */
+.profile-section h3 {
+  font-size: 16px;
+  margin: 22px 0 12px;
+}
 
-.profile-button,
-.accept-button,
-.deny-button {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 6px;
-  color: white;
-  cursor: pointer;
+.profile-count {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--text-secondary);
+  background: var(--input-background);
+  border-radius: 12px;
+  padding: 3px 10px;
+}
+
+/* ==========================
+   Games and Friends
+========================== */
+
+.games-list,
+.friends-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.game-card,
+.friend-card,
+.friend-request {
+  background-color: var(--input-background);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.game-card {
+  justify-content: space-between;
+  flex: 1 1 260px;
+}
+
+.friend-card {
+  flex: 0 1 200px;
+}
+
+.friend-initial {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--rust-red);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* ==========================
+   Forms
+========================== */
+
+.profile-form-row,
+.request-buttons,
+.profile-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-form-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
   font-size: 14px;
 }
 
-/* Main Profile Buttons */
+.profile-container select,
+.profile-container input {
+  color: var(--text-primary);
+  background: var(--input-background);
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.profile-container input {
+  width: 100%;
+}
+
+.profile-container button:focus-visible,
+.profile-container input:focus-visible,
+.profile-container select:focus-visible {
+  outline: 2px solid var(--burnt-orange);
+  outline-offset: 3px;
+}
+
+/* ==========================
+   Add Friends
+========================== */
+
+.profile-add-friend {
+  border-top: 1px solid #444;
+  margin-top: 24px;
+  padding-top: 2px;
+}
+
+.profile-search-results {
+  margin-top: 12px;
+}
+
+/* ==========================
+   Friend Requests
+========================== */
+
+.friend-request {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.profile-empty {
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+}
+
+.profile-status {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.profile-sent-status {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.profile-button,
+.profile-secondary-button,
+.accept-button,
+.deny-button {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+}
 
 .profile-button {
-  background-color: var(--rust-red);
+  background: var(--rust-red);
 }
 
-.profile-button:hover {
-  background-color: var(--burnt-orange);
+.profile-button:hover:not(:disabled) {
+  background: var(--burnt-orange);
 }
 
-/* Accept Friend Request */
+.profile-secondary-button {
+  background: transparent;
+  border-color: #666;
+}
+
+.profile-secondary-button:hover:not(:disabled) {
+  background: #454545;
+}
 
 .accept-button {
-  background-color: #15803d;
+  background: #15803d;
 }
 
-.accept-button:hover {
-  background-color: #166534;
+.accept-button:hover:not(:disabled) {
+  background: #166534;
 }
-
-/* Deny Friend Request */
 
 .deny-button {
-  background-color: var(--deep-red);
+  background: var(--deep-red);
 }
 
-.deny-button:hover {
-  background-color: var(--rust-red);
+.deny-button:hover:not(:disabled) {
+  background: var(--rust-red);
 }
 
-/* Mobile Layout */
+.profile-container button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================
+   Status Messages
+========================== */
+
+.profile-error,
+.profile-success {
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.profile-error {
+  color: #ff8b8b;
+  background: #391919;
+  border-color: var(--rust-red);
+}
+
+.profile-success {
+  color: #86efac;
+  background: #18351f;
+  border-color: #166534;
+}
+
+/* ==========================
+   Mobile Layout
+========================== */
 
 @media (max-width: 600px) {
+  .profile-container {
+    padding: 24px 12px;
+  }
+
   .profile-header {
     flex-direction: column;
     text-align: center;
+    padding: 24px 16px;
   }
 
+  .profile-section {
+    padding: 18px 14px;
+  }
+
+  .profile-form-row,
   .friend-request {
     flex-direction: column;
     align-items: stretch;
@@ -168,5 +324,13 @@
 
   .request-buttons {
     justify-content: center;
+  }
+
+  .friend-card {
+    flex: 1 1 140px;
+  }
+
+  .profile-person {
+    min-width: 0;
   }
 }
