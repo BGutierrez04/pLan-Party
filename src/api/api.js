@@ -174,6 +174,20 @@ export function getFriends() {
   return apiGet("/friends");
 }
 
+//remove an exisiting friend
+
+export async function removeFriend(friendId) {
+  const friend = await request("/friends", "DELETE", {
+    friend_id: friendId,
+  });
+
+  if (!friend) {
+    throw new Error("Friendship no longer exisits");
+  }
+
+  return friend;
+}
+
 // Retrieve incoming friend requests
 
 export function getIncomingRequests() {

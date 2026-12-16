@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import {
   getToken,
@@ -11,6 +12,7 @@ import {
   removeOwnedGame,
   getUsers,
   getFriends,
+  removeFriend,
   getIncomingRequests,
   getSentRequests,
   sendFriendRequest,
@@ -279,6 +281,16 @@ export default function Profile() {
 
   return (
     <main className="profile-container">
+      {/* Navigation Bar */}
+      <nav className="profile-navbar">
+        <NavLink to="/home" className="profile-nav-link">
+          Home
+        </NavLink>
+
+        <NavLink to="/profile" className="profile-nav-link">
+          Profile
+        </NavLink>
+      </nav>
       {/* Profile Header */}
 
       <header className="profile-header">
@@ -330,6 +342,17 @@ export default function Profile() {
           <div className="games-list">
             {ownedGames.map((game) => (
               <div className="game-card" key={game.game_id}>
+                {game.image_url && (
+                  <img
+                    src={game.image_url}
+                    alt={`${game.game_name} cover`}
+                    className="game-image"
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                )}
                 <span>{game.game_name}</span>
 
                 <button
@@ -413,6 +436,26 @@ export default function Profile() {
                 </span>
 
                 <span>{friend.username}</span>
+
+                <button
+                  type="button"
+                  className="unfriend-button"
+                  disabled={busy}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Are you sure you want to unfriend ${friend.username}?`,
+                    );
+
+                    if (confirmed) {
+                      updateProfile(
+                        () => removeFriend(friend.id),
+                        `${friend.username} removed from your friends list.`,
+                      );
+                    }
+                  }}
+                >
+                  Unfriend
+                </button>
               </div>
             ))}
           </div>

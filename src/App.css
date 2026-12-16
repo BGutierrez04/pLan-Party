@@ -150,3 +150,21 @@ body {
   margin-top: 15px;
   font-size: 14px;
 }
+
+/* ==========================
+   Password Confirmation
+========================== */
+
+.auth-card .password-match {
+  color: #4ade80;
+  font-size: 14px;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.auth-card .password-mismatch {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
