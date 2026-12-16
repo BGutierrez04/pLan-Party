@@ -18,12 +18,13 @@ export default function Header({ user }) {
           ⚙
         </button>
 
-        <Link to="/profile" aria-label="Your profile">
+        <Link to="/profile" className="home-profile-link">
           <Avatar
             username={user.username}
             imageUrl={user.avatarUrl}
             size={56}
           />
+          <span className="home-profile-name">{user.username}</span>
         </Link>
       </div>
     </header>

@@ -35,6 +35,12 @@ export function toInstance(apiInstance) {
     gameID: instance.game_id
   };
 
+export function toUser(apiUser) {
+  return {
+    id: apiUser.user_id,
+    username: apiUser.username,
+    avatarUrl: apiUser.profile_pic_url ?? null,
+  };
 }
 
 export function toCalendarEvent(reservation) {

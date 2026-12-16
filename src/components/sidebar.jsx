@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 const navItems = [
   { to: "/home", label: "Home", icon: "🏠" },
   { to: "/schedule", label: "Schedule a session", icon: "📅" },
-  { to: "/friends", label: "Friends", icon: "👥" },
   { to: "/search", label: "Search", icon: "🔍" },
 ];
 
