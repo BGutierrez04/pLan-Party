@@ -34,6 +34,7 @@ export function toInstance(apiInstance) {
     skillLevel: instance.skill_level,
     gameID: instance.game_id
   };
+}
 
 export function toUser(apiUser) {
   return {
