@@ -434,3 +434,38 @@
   width: 100%;
   margin-top: auto;
 }
+
+/* ==========================
+   Profile Picture
+========================== */
+
+.profile-avatar {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-avatar-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-avatar-image[hidden] {
+  display: none;
+}
+
+.profile-picture-form {
+  margin-top: 20px;
+}
+
+.profile-picture-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-picture-form button {
+  flex-shrink: 0;
+}

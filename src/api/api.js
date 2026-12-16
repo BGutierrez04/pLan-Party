@@ -126,6 +126,13 @@ export function getCurrentUser() {
   return apiGet("/users/profile");
 }
 
+//update profile picture
+export function updateProfilePicture(imageURL) {
+  return request("/users/profile", "PATCH", {
+    profile_pic_url: imageURL,
+  });
+}
+
 // Retrieve users for friend search
 
 export function getUsers() {

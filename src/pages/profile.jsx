@@ -6,6 +6,7 @@ import {
   getToken,
   logoutUser,
   getCurrentUser,
+  updateProfilePicture,
   getGames,
   getOwnedGames,
   addOwnedGame,
@@ -33,6 +34,7 @@ export default function Profile() {
 
   const [selectedGame, setSelectedGame] = useState("");
   const [search, setSearch] = useState("");
+  const [profilePictureUrl, setProfilePictureUrl] = useState("");
 
   // Page status
 
@@ -91,6 +93,8 @@ export default function Profile() {
         accepted: row.accepted,
       };
     }
+
+    setProfilePictureUrl(user.profile_pic_url || "");
 
     setData({
       user,
@@ -275,6 +279,36 @@ export default function Profile() {
     }, `${game.game_name} added to your games.`);
   }
 
+  //===========================
+  // Update profile Picture
+  //===========================
+
+  function handleProfilePicture(event) {
+    event.preventDefault();
+
+    const imageUrl = profilePictureUrl.trim();
+
+    if (imageUrl) {
+      try {
+        const url = new URL(imageUrl);
+
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          throw new Error();
+        }
+      } catch {
+        setError("Please enter a valid image URL.");
+        return;
+      }
+    }
+
+    updateProfile(
+      () => updateProfilePicture(imageUrl || null),
+      imageUrl
+        ? "Profile picture updated successfully."
+        : "Profile picture removed.",
+    );
+  }
+
   // ==========================
   // Profile layout
   // ==========================
@@ -295,13 +329,49 @@ export default function Profile() {
 
       <header className="profile-header">
         <div className="profile-avatar" aria-hidden="true">
-          {user.username.charAt(0).toUpperCase()}
+          <span>{user.username.charAt(0).toUpperCase()}</span>
+
+          {user.profile_pic_url && (
+            <img
+              key={user.profile_pic_url}
+              src={user.profile_pic_url}
+              alt=""
+              className="profile-avatar-image"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+          )}
         </div>
 
         <div className="profile-info">
           <h1>{user.username}</h1>
 
           {user.bio && <p>{user.bio}</p>}
+
+          <form
+            className="profile-picture-form"
+            onSubmit={handleProfilePicture}
+          >
+            <label htmlFor="profile-picture-url" className="profile-label">
+              Profile Picture URL
+            </label>
+
+            <div className="profile-form-row">
+              <input
+                type="url"
+                id="profile-picture-url"
+                placeholder="Enter an image URL"
+                value={profilePictureUrl}
+                onChange={(event) => setProfilePictureUrl(event.target.value)}
+                disabled={busy}
+              />
+
+              <button type="submit" className="profile-button" disabled={busy}>
+                Save
+              </button>
+            </div>
+          </form>
         </div>
 
         <button

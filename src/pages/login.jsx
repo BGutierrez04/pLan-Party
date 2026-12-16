@@ -32,7 +32,7 @@ export default function Login() {
 
       await loginUser(username.trim(), password);
 
-      navigate("/profile", {
+      navigate("/home", {
         replace: true,
       });
     } catch (error) {

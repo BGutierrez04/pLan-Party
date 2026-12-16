@@ -30,16 +30,28 @@ export default function Register() {
     try {
       setLoading(true);
 
-      await registerUser(username.trim(), email.trim(), password);
+      const data = await registerUser(username.trim(), email.trim(), password);
 
-      logoutUser();
+      const token = typeof data === "string" ? data : data?.token;
 
-      navigate("/login", {
+      if (!token || typeof token !== "string") {
+        logoutUser();
+
+        navigate("/login", {
+          replace: true,
+          state: {
+            message: "Account successfully created! Please log in.",
+            username: username.trim(),
+          },
+        });
+
+        return;
+      }
+
+      localStorage.setItem("token", token);
+
+      navigate("/home", {
         replace: true,
-        state: {
-          message: "Account successfully created! Please log in.",
-          username: username.trim(),
-        },
       });
     } catch (error) {
       setError(error.message);
