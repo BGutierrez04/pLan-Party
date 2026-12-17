@@ -56,5 +56,6 @@ export function toCalendarEvent(reservation) {
       .split(" ")
       .pop(),
     playerCount: instance.spots_total,
+    instanceId: instance.game_instance_id,
   };
 }

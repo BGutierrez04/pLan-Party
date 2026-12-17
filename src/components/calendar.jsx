@@ -1,6 +1,11 @@
 import { toDateKey, formatTime } from "../utils/dates";
 
-export default function WeekCalendar({ weekDays, events }) {
+export default function WeekCalendar({
+  weekDays,
+  events,
+  onCancel,
+  cancelingId,
+}) {
   const today = new Date();
   const monthName = today.toLocaleString("en-US", { month: "short" }); // "Dec"
   const year = today.getFullYear(); // 2026
@@ -44,6 +49,17 @@ export default function WeekCalendar({ weekDays, events }) {
                     {event.timezone}
                   </p>
                   <p>{event.playerCount} Players</p>
+                  <button
+                    type="button"
+                    className="home-cancel-button"
+                    onClick={() => onCancel(event)}
+                    disabled={cancelingId === event.instanceId}
+                    aria-label="{`Cancel ${event.title}`}"
+                  >
+                    {cancelingId === event.instanceId
+                      ? "Canceling..."
+                      : "Cancel"}
+                  </button>
                 </article>
               ))}
             </div>

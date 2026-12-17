@@ -43,7 +43,7 @@
 }
 
 .home-logo {
-  height: 60px;
+  height: 40px;
   display: block;
 }
 
@@ -217,6 +217,26 @@
 .home-event-card p {
   color: var(--text-secondary);
   margin: 2px 0;
+}
+
+.home-cancel-button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--deep-red);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.home-cancel-button:hover {
+  background-color: var(--rust-red);
+}
+
+.home-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* ---------- Friends list ---------- */
