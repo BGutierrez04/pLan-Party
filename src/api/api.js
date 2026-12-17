@@ -238,6 +238,24 @@ export function createSession(sessionData) {
   return request("/instances", "POST", sessionData);
 }
 
+// Create a reservation
+
+export function createReservation(gameInstanceId) {
+  return request("/reservations", "POST", {
+    game_instance_id: gameInstanceId,
+    waitlist_number: 0,
+    "game_instance_id, waitlist_number": true,
+  });
+}
+
+// Update available session spots
+
+export function updateSessionSpots(gameInstanceId, spotsAvailable) {
+  return request(`/instances/${gameInstanceId}`, "PATCH", {
+    spots_available: spotsAvailable,
+  });
+}
+
 // ==========================
 // Reservations
 // ==========================

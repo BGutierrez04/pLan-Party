@@ -8,6 +8,8 @@ import {
   getCurrentUser,
   getGames,
   createSession,
+  createReservation,
+  updateSessionSpots,
   logoutUser,
 } from "../api/api";
 
@@ -141,7 +143,40 @@ export default function Schedule() {
         game_id: Number(formData.game_id),
       };
 
-      await createSession(sessionData);
+      // Create the session
+
+      const newSession = await createSession(sessionData);
+
+      // Reserve a spot for the host
+
+      try {
+        await createReservation(newSession.game_instance_id);
+      } catch (err) {
+        setError(
+          `Session ${newSession.game_instance_id} was created, ` +
+            `but the host reservation failed: ${err.message}. ` +
+            "Do not submit the session again.",
+        );
+
+        return;
+      }
+
+      // Update the available spots
+
+      try {
+        await updateSessionSpots(
+          newSession.game_instance_id,
+          newSession.spots_available - 1,
+        );
+      } catch (err) {
+        setError(
+          `Session ${newSession.game_instance_id} and the host ` +
+            `reservation were created, but available spots could ` +
+            `not be updated: ${err.message}`,
+        );
+
+        return;
+      }
 
       setSuccess("Your session was successfully created!");
 
