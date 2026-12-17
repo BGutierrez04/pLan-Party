@@ -11,6 +11,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const passwordsMatch = password.length > 0 && password === confirmPassword;
 
   async function handleRegister(event) {
     event.preventDefault();
@@ -29,16 +30,28 @@ export default function Register() {
     try {
       setLoading(true);
 
-      await registerUser(username.trim(), email.trim(), password);
+      const data = await registerUser(username.trim(), email.trim(), password);
 
-      logoutUser();
+      const token = typeof data === "string" ? data : data?.token;
 
-      navigate("/login", {
+      if (!token || typeof token !== "string") {
+        logoutUser();
+
+        navigate("/login", {
+          replace: true,
+          state: {
+            message: "Account successfully created! Please log in.",
+            username: username.trim(),
+          },
+        });
+
+        return;
+      }
+
+      localStorage.setItem("token", token);
+
+      navigate("/home", {
         replace: true,
-        state: {
-          message: "Account successfully created! Please log in.",
-          username: username.trim(),
-        },
       });
     } catch (error) {
       setError(error.message);
@@ -90,6 +103,15 @@ export default function Register() {
             autoComplete="new-password"
             required
           />
+          {confirmPassword.length > 0 && (
+            <p
+              className={
+                passwordsMatch ? "password-match" : "password-mismatch"
+              }
+            >
+              {passwordsMatch ? "Passwords match" : "Passwords do not match"}
+            </p>
+          )}
 
           <label htmlFor="confirmPassword">Confirm Password</label>
           <input
@@ -102,7 +124,11 @@ export default function Register() {
             required
           />
 
-          <button type="submit" className="auth-button" disabled={loading}>
+          <button
+            type="submit"
+            className="auth-button"
+            disabled={loading || !passwordsMatch}
+          >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
