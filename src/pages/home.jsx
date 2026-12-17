@@ -76,16 +76,12 @@ export default function Home() {
   }, [navigate]); // [] = run once, when the page first loads
 
   async function handleCancel(event) {
-    if (!window.confirm(`Cancel your spot in "${event.title}"?`)) return;
-
-    setCancelingId(event.instanceId);
+    setCancelingId(event.id);
 
     try {
-      await cancelReservation(event.instanceId);
+      await cancelReservation(event.id);
 
-      setEvents((current) =>
-        current.filter((e) => e.instanceId !== event.instanceId),
-      );
+      setEvents((current) => current.filter((e) => e.id !== event.id));
     } catch (err) {
       if (err.status === 401) {
         navigate("/login", { replace: true });

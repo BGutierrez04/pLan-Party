@@ -1,4 +1,5 @@
 import { toDateKey, formatTime } from "../utils/dates";
+import { useState } from "react";
 
 export default function WeekCalendar({
   weekDays,
@@ -6,6 +7,7 @@ export default function WeekCalendar({
   onCancel,
   cancelingId,
 }) {
+  const [confirmingId, setConfirmingId] = useState(null);
   const today = new Date();
   const monthName = today.toLocaleString("en-US", { month: "short" }); // "Dec"
   const year = today.getFullYear(); // 2026
@@ -49,17 +51,37 @@ export default function WeekCalendar({
                     {event.timezone}
                   </p>
                   <p>{event.playerCount} Players</p>
-                  <button
-                    type="button"
-                    className="home-cancel-button"
-                    onClick={() => onCancel(event)}
-                    disabled={cancelingId === event.instanceId}
-                    aria-label="{`Cancel ${event.title}`}"
-                  >
-                    {cancelingId === event.instanceId
-                      ? "Canceling..."
-                      : "Cancel"}
-                  </button>
+                  {confirmingId === event.id ? (
+                    <div className="home-cancel-confirm">
+                      <button
+                        type="button"
+                        className="home-cancel-button"
+                        onClick={() => {
+                          setConfirmingId(null);
+                          onCancel(event);
+                        }}
+                      >
+                        Yes, cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="home-keep-button"
+                        onClick={() => setConfirmingId(null)}
+                      >
+                        Keep
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="home-cancel-button"
+                      onClick={() => setConfirmingId(event.id)}
+                      disabled={cancelingId === event.id}
+                      aria-label={`Cancel ${event.title}`}
+                    >
+                      {cancelingId === event.id ? "Canceling..." : "Cancel"}
+                    </button>
+                  )}
                 </article>
               ))}
             </div>
