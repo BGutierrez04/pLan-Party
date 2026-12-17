@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/header";
 import Sidebar from "../components/sidebar";
-import Instances from "../components/Instances"
+import Instances from "../components/instances";
 // import Calendar from "../components/calendar";
 import FriendsList from "../components/friendslist";
 import { getFriends } from "../api/api";
@@ -28,15 +28,13 @@ export default function Search() {
     async function loadInstances() {
       try {
         const [friendsData, instancesData] = await Promise.all([
-            // apiGet("/friends"),
-            getFriends(),
-            apiGet("/instances"), //maybe update to create functions in api.js for each of these
+          // apiGet("/friends"),
+          getFriends(),
+          apiGet("/instances"), //maybe update to create functions in api.js for each of these
         ]);
 
         setFriends(friendsData.map(toFriend));
-        setInstances(instancesData.map(toInstance)); 
-        
-
+        setInstances(instancesData.map(toInstance));
       } catch (err) {
         setError(err.message);
       } finally {
@@ -54,7 +52,7 @@ export default function Search() {
     <div className="home-page">
       <Header user={user} />
       <Sidebar />
-      <Instances instances={instances} /> 
+      <Instances instances={instances} />
       <FriendsList friends={friends} />
     </div>
   );
