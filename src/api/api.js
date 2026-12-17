@@ -236,6 +236,8 @@ export function cancelFriendRequest(friendId) {
 
 export function createSession(sessionData) {
   return request("/instances", "POST", sessionData);
+}
+
 // ==========================
 // Reservations
 // ==========================
