@@ -256,3 +256,10 @@ export function getReservations() {
 export function getInstance(instanceId) {
   return apiGet(`/instances/${instanceId}`);
 }
+
+export function createReservation(gameInstanceId) {
+  return request("/reservations", "POST", {
+    game_instance_id: gameInstanceId,
+    waitlist_number: 0,
+  });
+}

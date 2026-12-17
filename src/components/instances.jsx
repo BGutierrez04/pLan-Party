@@ -1,3 +1,5 @@
+import { createReservation } from "../api/api";
+
 export default function Search({ instances }) {
   //   const today = new Date();
   //   const monthName = today.toLocaleString("en-US", { month: "short" }); // "Dec"
@@ -7,7 +9,6 @@ export default function Search({ instances }) {
   return (
     <section
       className="home-search home-panel"
-      //   aria-label="This week's sessions"
     >
       <h2 className="home-search">Search for Games to Join</h2>
 
@@ -31,6 +32,14 @@ export default function Search({ instances }) {
               </span>
               <span className="instance-playercount">{instance.playerCount}</span>
               <span className="instance-skilllevel">{instance.skillLevel}</span>
+              <button
+                    type="button"
+                    className="instance-reserve"
+                    onClick={() => createReservation(instance.id)}
+                    // aria-label="{`Reserve `}"
+                  >
+                    Reserve
+                  </button>
             </li>
           ))}
         </ul>
