@@ -352,6 +352,44 @@
   grid-row-start: 4;
 }
 
+.home-instance-card {
+  background-color: var(--input-background);
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.home-event-card:hover {
+  border-color: var(--burnt-orange);
+}
+
+.home-event-card h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.home-event-card p {
+  color: var(--text-secondary);
+  margin: 2px 0;
+}
+
+.home-cancel-button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--deep-red);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.home-cancel-button:hover {
+  background-color: var(--rust-red);
+}
+
 /* ---------- Mobile layout (keep this at the very bottom) ---------- */
 
 @media (max-width: 1000px) {

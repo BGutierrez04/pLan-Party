@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import Header from "../components/header";
 import Sidebar from "../components/sidebar";
 import Instances from "../components/instances";
-// import Calendar from "../components/calendar";
 import FriendsList from "../components/friendslist";
-import { getFriends } from "../api/api";
+import { getFriends, getCurrentUser } from "../api/api";
 import { apiGet } from "../api";
-import { toFriend } from "../utils/converters";
-import { toInstance } from "../utils/converters";
+import { toFriend, toInstance, toUser } from "../utils/converters";
 
 import "../home.css";
 
@@ -16,25 +14,21 @@ export default function Search() {
   const [instances, setInstances] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // Still fake: hook up GET /users/profile next
-  const user = {
-    id: 1,
-    username: "Jeffo",
-    avatarUrl: null,
-  };
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     async function loadInstances() {
       try {
-        const [friendsData, instancesData] = await Promise.all([
+        const [friendsData, instancesData, profileData] = await Promise.all([
           // apiGet("/friends"),
           getFriends(),
           apiGet("/instances"), //maybe update to create functions in api.js for each of these
+          getCurrentUser(),
         ]);
 
         setFriends(friendsData.map(toFriend));
         setInstances(instancesData.map(toInstance));
+        setUser(toUser(profileData));
       } catch (err) {
         setError(err.message);
       } finally {
