@@ -20,7 +20,17 @@ export default function Search({ instances }) {
         <ul className="home-friends-list">
           {instances.map((instance) => (
             <li key={instance.id} className="home-instance-card">
-              <span>{instance.title}</span>
+              <img src={instance.image} alt={`${instance.image} cover`} className="instance-image"/>
+              <span className="instance-title">{instance.title}</span>
+              <span className="instance-game">{instance.game}</span>
+              <span className="instance-datetime">
+                <span className="instance-date">{instance.date}</span>
+                <span className="instance-starttime">{instance.startTime}</span>
+                <span className="instance-endtime">{instance.endTime}</span>
+                <span className="instance-timezone">{instance.timezone}</span>
+              </span>
+              <span className="instance-playercount">{instance.playerCount}</span>
+              <span className="instance-skilllevel">{instance.skillLevel}</span>
             </li>
           ))}
         </ul>
