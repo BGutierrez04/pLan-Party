@@ -232,6 +232,12 @@ export function cancelFriendRequest(friendId) {
   });
 }
 
+// Game Sessions: Creating a new gaming session
+
+export function createSession(sessionData) {
+  return request("/instances", "POST", sessionData);
+}
+
 // ==========================
 // Reservations
 // ==========================
@@ -247,4 +253,11 @@ export function getReservations() {
 
 export function getInstance(instanceId) {
   return apiGet(`/instances/${instanceId}`);
+}
+
+export function createReservation(gameInstanceId) {
+  return request("/reservations", "POST", {
+    game_instance_id: gameInstanceId,
+    waitlist_number: 0,
+  });
 }
