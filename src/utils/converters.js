@@ -59,3 +59,7 @@ export function toCalendarEvent(reservation) {
     instanceId: instance.game_instance_id,
   };
 }
+
+export function toReservation(reservation) {
+  return reservation.game_instance_id;
+}
