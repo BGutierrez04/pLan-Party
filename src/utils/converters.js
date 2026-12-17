@@ -9,12 +9,6 @@ export function toFriend(apiFriend) {
 }
 
 export function toInstance(apiInstance) {
-  // return {
-  //   name: apiInstance.name,
-  //   description: apiInstance.name,
-  //   spots_total: apiInstance.spots_total,
-  //   start_time: 
-  // };
   const instance = apiInstance;
 
   const start = new Date(instance.start_time);
@@ -32,7 +26,8 @@ export function toInstance(apiInstance) {
       .pop(),
     playerCount: instance.spots_total,
     skillLevel: instance.skill_level,
-    gameID: instance.game_id
+    game: instance.game_name,
+    image: instance.image_url,
   };
 }
 
