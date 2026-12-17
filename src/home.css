@@ -314,12 +314,7 @@
   border: 1px solid #444;
   border-radius: 12px;
   padding: 10px 14px;
-<<<<<<< HEAD
   grid-template-columns: 0.25fr 0.25fr 0.25fr 0.25fr 1fr 1fr 1fr;
-=======
-  grid-template-columns: .25fr .25fr .25fr .25fr 1fr 1fr 1fr;
-  height: 50vh;
->>>>>>> 874e7399ef8b97ce561dcdfccdaa0ecd1a9d9375
 }
 
 .instance-image {
