@@ -238,6 +238,14 @@ export function createSession(sessionData) {
   return request("/instances", "POST", sessionData);
 }
 
+// Update available session spots
+
+export function updateSessionSpots(gameInstanceId, spotsAvailable) {
+  return request(`/instances/${gameInstanceId}`, "PATCH", {
+    spots_available: spotsAvailable,
+  });
+}
+
 // ==========================
 // Reservations
 // ==========================
