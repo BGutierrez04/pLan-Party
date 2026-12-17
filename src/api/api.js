@@ -231,3 +231,22 @@ export function cancelFriendRequest(friendId) {
     friend_id: friendId,
   });
 }
+
+// ==========================
+// Reservations
+// ==========================
+
+// Cancel the logged in user's reservation for a game instance
+export function cancelReservation(gameInstanceId) {
+  return request("/reservations", "DELETE", {
+    game_instance_id: gameInstanceId,
+  });
+}
+
+export function getReservations() {
+  return apiGet("/reservations");
+}
+
+export function getInstance(instanceId) {
+  return apiGet(`/instances/${instanceId}`);
+}

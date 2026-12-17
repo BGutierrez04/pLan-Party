@@ -13,7 +13,7 @@ export function toInstance(apiInstance) {
   //   name: apiInstance.name,
   //   description: apiInstance.name,
   //   spots_total: apiInstance.spots_total,
-  //   start_time: 
+  //   start_time:
   // };
   const instance = apiInstance;
 
@@ -32,7 +32,7 @@ export function toInstance(apiInstance) {
       .pop(),
     playerCount: instance.spots_total,
     skillLevel: instance.skill_level,
-    gameID: instance.game_id
+    gameID: instance.game_id,
   };
 }
 
@@ -61,5 +61,6 @@ export function toCalendarEvent(reservation) {
       .split(" ")
       .pop(),
     playerCount: instance.spots_total,
+    instanceId: instance.game_instance_id,
   };
 }
