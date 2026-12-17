@@ -238,9 +238,7 @@ export function cancelFriendRequest(friendId) {
 
 // Cancel the logged in user's reservation for a game instance
 export function cancelReservation(gameInstanceId) {
-  return request("/reservations", "DELETE", {
-    game_instance_id: gameInstanceId,
-  });
+  return request(`/instances/${gameInstanceId}/reservations`, "DELETE");
 }
 
 export function getReservations() {

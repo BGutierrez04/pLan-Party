@@ -239,6 +239,31 @@
   cursor: not-allowed;
 }
 
+.home-cancel-confirm {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.home-cancel-confirm .home-cancel-button {
+  margin-top: 0;
+}
+
+.home-keep-button {
+  padding: 6px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.home-keep-button:hover {
+  background-color: var(--card-background);
+}
+
 /* ---------- Friends list ---------- */
 
 .home-friends-title {
@@ -288,13 +313,13 @@
   border: 1px solid #444;
   border-radius: 12px;
   padding: 10px 14px;
-  grid-template-columns: .25fr .25fr .25fr .25fr 1fr 1fr 1fr;
+  grid-template-columns: 0.25fr 0.25fr 0.25fr 0.25fr 1fr 1fr 1fr;
 }
 
-.instance-image { 
+.instance-image {
   grid-column: span 4 / span 4;
   grid-row: span 4 / span 4;
-  max-width: 100%; 
+  max-width: 100%;
   height: auto;
 }
 
@@ -304,30 +329,27 @@
 }
 
 .instance-game {
-    grid-column: span 3 / span 3;
-    grid-column-start: 5;
-    grid-row-start: 2;
+  grid-column: span 3 / span 3;
+  grid-column-start: 5;
+  grid-row-start: 2;
 }
 
 .instance-datetime {
-    grid-column: span 3 / span 3;
-    grid-column-start: 5;
-    grid-row-start: 3;
+  grid-column: span 3 / span 3;
+  grid-column-start: 5;
+  grid-row-start: 3;
 }
 
 .instance-playercount {
-    grid-column-start: 5;
-    grid-row-start: 4;
+  grid-column-start: 5;
+  grid-row-start: 4;
 }
 
 .instance-skilllevel {
-    grid-column: span 2 / span 2;
-    grid-column-start: 6;
-    grid-row-start: 4;
+  grid-column: span 2 / span 2;
+  grid-column-start: 6;
+  grid-row-start: 4;
 }
-
-
-
 
 /* ---------- Mobile layout (keep this at the very bottom) ---------- */
 
