@@ -5,6 +5,7 @@ import Register from "./pages/register";
 import Profile from "./pages/profile";
 import Home from "./pages/home";
 import Search from "./pages/search";
+import Schedule from "./pages/schedule";
 
 import "./App.css";
 
@@ -22,6 +23,8 @@ export default function App() {
       <Route path="/home" element={<Home />} />
 
       <Route path="/search" element={<Search />} />
+
+      <Route path="/schedule" element={<Schedule />} />
     </Routes>
   );
 }

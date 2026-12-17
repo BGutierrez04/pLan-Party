@@ -232,6 +232,10 @@ export function cancelFriendRequest(friendId) {
   });
 }
 
+// Game Sessions: Creating a new gaming session
+
+export function createSession(sessionData) {
+  return request("/instances", "POST", sessionData);
 // ==========================
 // Reservations
 // ==========================
